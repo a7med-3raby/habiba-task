@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحلة المادة | مختبر حالات المادة التفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg1:#050f22;--bg2:#0a2145;--panel:rgba(12,38,74,.72);--panel2:rgba(18,52,96,.65);
+  --line:rgba(120,200,255,.18);--cyan:#3ec8f5;--cyan2:#8ae6ff;--txt:#eaf6ff;--muted:#9cc3e8;
+  --orange:#ff8a3c;--red:#ff5a3c;--green:#3ddc97;--gold:#ffd166;--ice:#bfeaff;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif;color:var(--txt);direction:rtl;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(62,200,245,.14), transparent 60%),
+    radial-gradient(900px 500px at 10% 20%, rgba(255,138,60,.08), transparent 60%),
+    linear-gradient(180deg,var(--bg1),var(--bg2) 60%,#071a35);
+  min-height:100vh;overflow-x:hidden;
+}
+/* ===== شريط التنقل ===== */
+.topnav{position:sticky;top:0;z-index:50;background:rgba(6,17,36,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;gap:10px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.15rem;color:var(--cyan2);white-space:nowrap}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.92rem;padding:7px 12px;border-radius:10px;transition:.2s}
+.nav-links a:hover{color:#fff;background:rgba(62,200,245,.12)}
+/* ===== الهيرو ===== */
+.hero{position:relative;text-align:center;padding:72px 18px 56px;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;pointer-events:none}
+.hero::before{width:220px;height:220px;left:-60px;top:30px;background:radial-gradient(circle at 35% 35%,rgba(62,200,245,.35),transparent 70%)}
+.hero::after{width:260px;height:260px;right:-70px;bottom:-40px;background:radial-gradient(circle at 35% 35%,rgba(255,138,60,.28),transparent 70%)}
+.hero-inner{max-width:820px;margin:auto;position:relative;z-index:1}
+.pill{display:inline-block;background:rgba(62,200,245,.12);border:1px solid rgba(62,200,245,.35);color:var(--cyan2);padding:7px 16px;border-radius:999px;font-size:.9rem;font-weight:700;margin-bottom:18px}
+.hero h1{font-size:clamp(2.1rem,6vw,3.4rem);font-weight:800;background:linear-gradient(90deg,#8ae6ff,#3ec8f5 45%,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.25}
+.hero .en{color:var(--muted);letter-spacing:1px;font-size:.95rem;margin:8px 0 14px;direction:ltr}
+.hero p.desc{color:var(--muted);font-size:1.08rem;line-height:1.9;max-width:640px;margin:0 auto 26px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;border:none;cursor:pointer;text-decoration:none;font-family:inherit;font-weight:700;font-size:1rem;padding:13px 26px;border-radius:14px;transition:.2s;color:#fff}
+.btn.primary{background:linear-gradient(135deg,#ff9a4d,#ff6a3c);box-shadow:0 8px 24px rgba(255,120,50,.35)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,120,50,.45)}
+.btn.ghost{background:rgba(62,200,245,.1);border:1px solid rgba(62,200,245,.4);color:var(--cyan2)}
+.btn.ghost:hover{background:rgba(62,200,245,.2)}
+/* ===== الأقسام ===== */
+main{max-width:1150px;margin:auto;padding:0 18px 40px}
+section{scroll-margin-top:76px}
+.section{padding:56px 0 10px}
+.sec-head{text-align:center;margin-bottom:28px}
+.sec-head .kicker{color:var(--cyan);font-weight:700;font-size:.9rem;letter-spacing:.5px}
+.sec-head h2{font-size:clamp(1.5rem,4vw,2.1rem);font-weight:800;margin-top:6px}
+.sec-head p{color:var(--muted);margin-top:8px;line-height:1.8}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;backdrop-filter:blur(6px)}
+.intro-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.intro-grid .card p{line-height:2;color:var(--muted);font-size:1.02rem}
+.intro-grid .card strong{color:var(--cyan2)}
+.mini-facts{display:grid;gap:12px}
+.mini-fact{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.mini-fact .ico{font-size:1.4rem}
+.mini-fact p{font-size:.92rem;color:var(--muted);line-height:1.7}
+/* ===== بطاقات الحالات ===== */
+.states-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.state-card{cursor:pointer;transition:transform .25s, box-shadow .25s;position:relative;overflow:hidden;text-align:center;padding:0}
+.state-card:hover{transform:translateY(-6px)}
+.state-card .head{padding:26px 18px 18px}
+.state-card .ico{font-size:3rem;display:block;margin-bottom:10px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.state-card h3{font-size:1.3rem;font-weight:800}
+.state-card .head small{color:var(--muted);direction:ltr;display:block;margin-top:4px}
+.state-card .body{max-height:0;overflow:hidden;transition:max-height .45s ease;text-align:right;padding:0 20px}
+.state-card.open .body{max-height:420px;padding-bottom:20px}
+.state-card .body ul{list-style:none;display:grid;gap:8px;margin-top:6px}
+.state-card .body li{color:var(--muted);font-size:.92rem;line-height:1.7;padding-right:18px;position:relative}
+.state-card .body li::before{content:"◆";position:absolute;right:0;color:var(--cyan);font-size:.7rem;top:5px}
+.state-card .body .examples{margin-top:12px;background:rgba(62,200,245,.08);border-radius:12px;padding:10px;font-size:.88rem;color:var(--cyan2);line-height:1.8}
+.state-card .hint{color:var(--cyan);font-size:.8rem;margin-top:12px;opacity:.8}
+.state-card.solid .head{background:linear-gradient(180deg,rgba(120,190,255,.16),transparent)}
+.state-card.liquid .head{background:linear-gradient(180deg,rgba(62,200,245,.16),transparent)}
+.state-card.gas .head{background:linear-gradient(180deg,rgba(255,209,102,.14),transparent)}
+/* ===== مخطط التحولات ===== */
+.trans-wrap{display:grid;grid-template-columns:1.4fr .9fr;gap:18px;align-items:start}
+.svg-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px}
+.svg-box svg{width:100%;height:auto;display:block}
+.tarrow{cursor:pointer}
+.tarrow path.arr{transition:.2s}
+.tarrow:hover path.arr,.tarrow.active path.arr{stroke-width:5;filter:drop-shadow(0 0 8px currentColor)}
+.tarrow text{font-family:'Tajawal',sans-serif;font-weight:700;font-size:17px;pointer-events:none}
+.tnode text{font-family:'Tajawal',sans-serif;font-weight:800;font-size:19px;fill:#fff;pointer-events:none}
+#transInfo{min-height:150px}
+#transInfo h3{color:var(--cyan2);font-size:1.25rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+#transInfo p{color:var(--muted);line-height:2;font-size:.98rem}
+#transInfo .dir{display:inline-block;margin-top:12px;padding:6px 14px;border-radius:10px;background:rgba(62,200,245,.1);color:var(--cyan2);font-size:.85rem;font-weight:700}
+/* ===== المختبر ===== */
+.lab-shell{background:linear-gradient(180deg,rgba(10,30,60,.9),rgba(8,22,44,.9));border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.lab-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lab-top .title{font-weight:800;font-size:1.15rem;display:flex;gap:8px;align-items:center}
+.stars-box{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stars-box .star{font-size:1.35rem;filter:grayscale(1) opacity(.35);transition:.3s}
+.stars-box .star.lit{filter:none;text-shadow:0 0 12px rgba(255,209,102,.8);transform:scale(1.1)}
+.points{background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.35);color:var(--gold);font-weight:800;padding:6px 14px;border-radius:999px;font-size:.9rem}
+.lab-grid{display:grid;grid-template-columns:1fr 250px;gap:16px}
+.canvas-card{background:linear-gradient(180deg,#0b2a52,#081c39);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:relative}
+#labCanvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+#labCanvas.dragging{cursor:grabbing}
+.side-col{display:grid;gap:14px;align-content:start}
+.side-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}
+.side-card h4{font-size:.95rem;color:var(--muted);font-weight:700;margin-bottom:12px}
+.thermo-tube{width:34px;height:190px;margin:0 auto 10px;border-radius:17px;background:rgba(255,255,255,.06);border:1px solid var(--line);position:relative;overflow:hidden}
+#thermoFill{position:absolute;bottom:0;left:0;right:0;height:32%;background:linear-gradient(180deg,#ff8a3c,#ff5a3c 40%,#3ec8f5);transition:height .2s;border-radius:17px 17px 0 0}
+.thermo-marks{display:flex;justify-content:space-between;color:var(--muted);font-size:.72rem;direction:ltr;margin-bottom:8px}
+#tempReadout{font-size:1.7rem;font-weight:800;direction:ltr;color:var(--cyan2)}
+#tempReadout.hot{color:var(--orange)}#tempReadout.cold{color:var(--ice)}
+#stateBadge{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:1.05rem;padding:10px 18px;border-radius:14px;margin-top:6px;transition:.3s;border:1px solid transparent}
+#stateBadge.st-solid{background:rgba(150,210,255,.14);border-color:rgba(150,210,255,.5);color:#cfeaff}
+#stateBadge.st-liquid{background:rgba(62,200,245,.14);border-color:rgba(62,200,245,.5);color:var(--cyan2)}
+#stateBadge.st-gas{background:rgba(255,209,102,.14);border-color:rgba(255,209,102,.5);color:var(--gold)}
+#stateBadge.st-trans{background:rgba(255,138,60,.14);border-color:rgba(255,138,60,.5);color:var(--orange)}
+#particleCanvas{display:block;width:100%;height:auto;border-radius:12px;background:radial-gradient(circle at 50% 40%,#123a6e,#081c39)}
+.p-state{margin-top:8px;font-weight:700;color:var(--cyan2);font-size:.92rem}
+.controls{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.controls .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.controls label{font-weight:700;color:var(--muted);white-space:nowrap}
+#tempSlider{flex:1;min-width:180px;-webkit-appearance:none;appearance:none;height:10px;border-radius:6px;outline:none;background:linear-gradient(90deg,#7fd4ff,#3ec8f5 35%,#ffd166 62%,#ff8a3c 85%,#ff5a3c)}
+#tempSlider::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid #3ec8f5;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+#tempSlider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #3ec8f5;cursor:pointer}
+#tempTarget{font-weight:800;direction:ltr;min-width:64px;text-align:center;background:rgba(62,200,245,.1);padding:6px 10px;border-radius:10px;color:var(--cyan2)}
+.ctl-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.zone-btn,.reset-btn{font-family:inherit;font-weight:700;font-size:.9rem;padding:10px 16px;border-radius:12px;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);transition:.2s}
+.zone-btn:hover{transform:translateY(-2px)}
+.zone-btn.heat{border-color:rgba(255,138,60,.5);color:var(--orange)}
+.zone-btn.cool{border-color:rgba(120,210,255,.5);color:var(--ice)}
+.reset-btn{background:rgba(255,90,60,.12);border-color:rgba(255,90,60,.5);color:#ffb3a3}
+#statusLine{margin-top:12px;font-weight:700;color:var(--cyan2);min-height:24px;font-size:.95rem}
+#labMsg{margin-top:14px;display:none;padding:16px 18px;border-radius:14px;line-height:1.9;font-size:.98rem}
+#labMsg.show{display:block;animation:pop .4s}
+#labMsg.good{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.45);color:#c9f7e2}
+#labMsg.info{background:rgba(62,200,245,.1);border:1px solid rgba(62,200,245,.4);color:var(--cyan2)}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+.lab-note{margin-top:12px;color:var(--muted);font-size:.82rem;line-height:1.8}
+.lab-guide{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.guide-item{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;font-size:.85rem;color:var(--muted);line-height:1.7}
+.guide-item b{display:block;color:var(--cyan2);font-size:1.3rem;margin-bottom:4px}
+/* ===== الاختبار ===== */
+.quiz-box{max-width:760px;margin:auto}
+.quiz-start{text-align:center;padding:40px 20px}
+.quiz-start h3{font-size:1.4rem;margin-bottom:10px}
+.quiz-start p{color:var(--muted);margin-bottom:22px;line-height:1.9}
+.q-progress{height:8px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:20px}
+.q-progress div{height:100%;width:0;background:linear-gradient(90deg,#3ec8f5,#3ddc97);transition:.35s;border-radius:6px}
+.q-num{color:var(--muted);font-size:.85rem;margin-bottom:8px}
+.q-text{font-size:1.15rem;font-weight:700;line-height:1.9;margin-bottom:18px}
+.q-opts{display:grid;gap:10px}
+.q-opt{text-align:right;font-family:inherit;font-size:1rem;font-weight:500;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--txt);cursor:pointer;transition:.2s;line-height:1.6}
+.q-opt:hover:not(:disabled){border-color:var(--cyan);background:rgba(62,200,245,.08)}
+.q-opt.correct{border-color:var(--green);background:rgba(61,220,151,.14);color:#c9f7e2}
+.q-opt.wrong{border-color:var(--red);background:rgba(255,90,60,.14);color:#ffc9c0}
+.q-exp{display:none;margin-top:14px;padding:13px 15px;border-radius:12px;background:rgba(62,200,245,.08);border-right:3px solid var(--cyan);color:var(--muted);line-height:1.9;font-size:.92rem}
+.q-exp.show{display:block;animation:pop .3s}
+.q-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}
+.result-card{text-align:center;padding:30px 20px}
+.result-card .big{font-size:3rem}
+.result-card h3{font-size:1.5rem;margin:8px 0}
+.result-card .score{font-size:1.2rem;color:var(--gold);font-weight:800;margin-bottom:14px}
+.review{margin-top:20px;text-align:right;display:grid;gap:10px;max-height:340px;overflow:auto}
+.rev-item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.88rem;line-height:1.8}
+.rev-item b{color:var(--cyan2)}
+.rev-item .ok{color:var(--green);font-weight:800}
+.rev-item .no{color:var(--red);font-weight:800}
+/* ===== النافذة المنبثقة ===== */
+.modal{position:fixed;inset:0;background:rgba(3,10,22,.75);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:100;padding:18px}
+.modal.hidden{display:none}
+.modal-box{background:linear-gradient(180deg,#0e3060,#0a2347);border:1px solid rgba(62,200,245,.4);border-radius:22px;padding:26px;max-width:480px;width:100%;text-align:center;animation:pop .35s;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.modal-box h3{font-size:1.3rem;margin-bottom:10px;color:var(--cyan2)}
+.modal-box .q{color:var(--txt);line-height:1.9;margin-bottom:18px;font-size:1.02rem}
+#modalOpts{display:grid;gap:10px}
+#modalOpts button{font-family:inherit;font-size:.98rem;font-weight:500;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);cursor:pointer;transition:.2s;line-height:1.6}
+#modalOpts button:hover{border-color:var(--cyan);background:rgba(62,200,245,.1)}
+#modalNote{margin-top:14px;color:var(--muted);font-size:.85rem;line-height:1.8}
+footer{text-align:center;color:var(--muted);padding:34px 18px 46px;font-size:.85rem;line-height:2;border-top:1px solid var(--line);margin-top:40px}
+/* ===== الاستجابة ===== */
+@media(max-width:900px){
+  .lab-grid{grid-template-columns:1fr}
+  .side-col{grid-template-columns:1fr 1fr}
+  .trans-wrap{grid-template-columns:1fr}
+  .intro-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .states-grid{grid-template-columns:1fr}
+  .side-col{grid-template-columns:1fr}
+  .lab-guide{grid-template-columns:1fr}
+  .thermo-tube{height:150px}
+  .nav-inner{justify-content:center}
+}
+</style>
+</head>
+<body>
+<nav class="topnav">
+ <div class="nav-inner">
+  <span class="logo">🧪 رحلة المادة</span>
+  <div class="nav-links">
+   <a href="#intro">مقدمة</a>
+   <a href="#states">حالات المادة</a>
+   <a href="#transitions">التحولات</a>
+   <a href="#lab">المختبر الافتراضي</a>
+   <a href="#quiz">اختبر نفسك</a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero">
+ <div class="hero-inner">
+  <div class="pill">🔬 مختبر علوم افتراضي — للمرحلة الإعدادية</div>
+  <h1>رحلة المادة: اكتشف حالات المادة وتحولاتها</h1>
+  <p class="en">States of Matter — Interactive Science Lab</p>
+  <p class="desc">في هذا المختبر لن تقرأ فقط... بل ستجري التجربة بنفسك! اسحب الكأس فوق الموقد أو وحدة التبريد، تحكم في درجة الحرارة، وراقب الجزيئات وهي تغير حركتها مع كل تحول.</p>
+  <div class="hero-btns">
+   <a class="btn primary" href="#lab">🚀 ابدأ التجربة الآن</a>
+   <a class="btn ghost" href="#intro">📖 تعلّم أولًا</a>
+  </div>
+ </div>
+</header>
+
+<main>
+<!-- ===== المقدمة ===== -->
+<section class="section" id="intro">
+ <div class="sec-head">
+  <div class="kicker">أولًا</div>
+  <h2>ما المقصود بالمادة؟</h2>
+  <p>قبل أن نبدأ التجربة، لنفهم ما الذي سنجري عليه التجارب!</p>
+ </div>
+ <div class="intro-grid">
+  <div class="card">
+   <p><strong>المادة</strong> هي كل ما يوجد حولنا <strong>له كتلة ويشغل حيزًا من الفراغ</strong>. الهواء الذي تتنفسه، الماء الذي تشربه، والكرسي الذي تجلس عليه — كلها مواد، وإن كانت تختلف في الشكل والخواص.</p>
+   <p style="margin-top:12px">المادة لا تختفي ولا تُخلق من العدم، بل <strong>تتحول من حالة إلى أخرى</strong> عندما نتغير فيمنحها طاقة حرارية — أي عندما نسخّنها أو نبرّدها. وهنا تبدأ رحلتنا المثيرة!</p>
+  </div>
+  <div class="mini-facts">
+   <div class="mini-fact"><span class="ico">⚖️</span><p><b style="color:#8ae6ff">كتلة:</b> مقدار المادة الموجودة في الجسم، ونقيسها بالجرام أو الكيلوجرام.</p></div>
+   <div class="mini-fact"><span class="ico">📦</span><p><b style="color:#8ae6ff">الحيز:</b> الفراغ الذي تشغله المادة، ونقيسه بالحجم (سم³ أو لتر).</p></div>
+   <div class="mini-fact"><span class="ico">🌡️</span><p><b style="color:#8ae6ff">الطاقة الحرارية:</b> كلما زادت، تحركت الجزيئات أسرع وتغيرت حالة المادة.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== حالات المادة ===== -->
+<section class="section" id="states">
+ <div class="sec-head">
+  <div class="kicker">ثانيًا</div>
+  <h2>حالات المادة الثلاث</h2>
+  <p>اضغط على كل بطاقة لاكتشاف خواص الحالة وأمثلتها من حياتك اليومية</p>
+ </div>
+ <div class="states-grid">
+  <div class="card state-card solid" data-state="solid">
+   <div class="head"><span class="ico">🧊</span><h3>الحالة الصلبة</h3><small>Solid</small></div>
+   <div class="body">
+    <ul>
+     <li>جزيئاتها متقاربة جدًا ومرتبة في نمط منتظم.</li>
+     <li>تتحرك الجزيئات في أماكنها باهتزاز بسيط فقط.</li>
+     <li>لها شكل ثابت وحجم ثابت.</li>
+     <li>صعبة الانضغاط.</li>
+    </ul>
+    <div class="examples">🧊 أمثلة: الثلج — الحديد — الخشب — الملح — الحجر</div>
+   </div>
+   <div class="hint">اضغط للمزيد ▾</div>
+  </div>
+  <div class="card state-card liquid" data-state="liquid">
+   <div class="head"><span class="ico">💧</span><h3>الحالة السائلة</h3><small>Liquid</small></div>
+   <div class="body">
+    <ul>
+     <li>جزيئاتها متقاربة لكن ترتيبها غير منتظم.</li>
+     <li>تتحرك الجزيئات وتنزلق فوق بعضها البعض.</li>
+     <li>شكلها متغير يأخذ شكل الوعاء، وحجمها ثابت.</li>
+     <li>تمتلك خاصية الانسيابية.</li>
+    </ul>
+    <div class="examples">💧 أمثلة: الماء — العصير — الزيت — الحليب</div>
+   </div>
+   <div class="hint">اضغط للمزيد ▾</div>
+  </div>
+  <div class="card state-card gas" data-state="gas">
+   <div class="head"><span class="ico">☁️</span><h3>الحالة الغازية</h3><small>Gas</small></div>
+   <div class="body">
+    <ul>
+     <li>جزيئاتها متباعدة جدًا والمسافات بينها كبيرة.</li>
+     <li>تتحرك بسرعة كبيرة وفي جميع الاتجاهات.</li>
+     <li>تنتشر لتملأ الوعاء المتاح لها بالكامل.</li>
+     <li>شكلها وحجمها متغيران، وسهلة الانضغاط.</li>
+    </ul>
+    <div class="examples">☁️ أمثلة: بخار الماء — الهواء — ثاني أكسيد الكربون</div>
+   </div>
+   <div class="hint">اضغط للمزيد ▾</div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== التحولات ===== -->
+<section class="section" id="transitions">
+ <div class="sec-head">
+  <div class="kicker">ثالثًا</div>
+  <h2>التحولات بين حالات المادة</h2>
+  <p>اضغط على أي سهم في المخطط لمعرفة اسم التحول وشرحه</p>
+ </div>
+ <div class="trans-wrap">
+  <div class="svg-box">
+   <svg viewBox="0 0 560 330" role="img" aria-label="مخطط تحولات حالات المادة">
+    <defs>
+     <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#cfe8ff"/></marker>
+     <radialGradient id="ng1"><stop offset="0%" stop-color="#4a7fd4"/><stop offset="100%" stop-color="#274a8f"/></radialGradient>
+     <radialGradient id="ng2"><stop offset="0%" stop-color="#39b8e8"/><stop offset="100%" stop-color="#1f6fa8"/></radialGradient>
+     <radialGradient id="ng3"><stop offset="0%" stop-color="#f0c25a"/><stop offset="100%" stop-color="#c78a2b"/></radialGradient>
+    </defs>
+    <!-- المضلعات -->
+    <g class="tnode"><circle cx="100" cy="90" r="46" fill="url(#ng1)" stroke="#9cc8ff" stroke-width="2"/><text x="100" y="97" text-anchor="middle">صلبة</text></g>
+    <g class="tnode"><circle cx="280" cy="262" r="46" fill="url(#ng2)" stroke="#8ae6ff" stroke-width="2"/><text x="280" y="269" text-anchor="middle">سائلة</text></g>
+    <g class="tnode"><circle cx="460" cy="90" r="46" fill="url(#ng3)" stroke="#ffe3a3" stroke-width="2"/><text x="460" y="97" text-anchor="middle">غازية</text></g>
+    <!-- انصهار / تجمد -->
+    <g class="tarrow" data-t="melting" style="color:#4db8ff">
+     <path class="arr" d="M126,124 L252,226" fill="none" stroke="#4db8ff" stroke-width="3.5" marker-end="url(#ah)"/>
+     <text x="158" y="168" fill="#4db8ff">انصهار</text>
+    </g>
+    <g class="tarrow" data-t="freezing" style="color:#8fd0ff">
+     <path class="arr" d="M308,226 L166,120" fill="none" stroke="#8fd0ff" stroke-width="3.5" marker-end="url(#ah)"/>
+     <text x="258" y="200" fill="#8fd0ff">تجمد</text>
+    </g>
+    <!-- تبخر / تكاثف -->
+    <g class="tarrow" data-t="boiling" style="color:#ffb35c">
+     <path class="arr" d="M334,226 L434,126" fill="none" stroke="#ffb35c" stroke-width="3.5" marker-end="url(#ah)"/>
+     <text x="360" y="168" fill="#ffb35c">تبخر</text>
+    </g>
+    <g class="tarrow" data-t="condensing" style="color:#6ee7ff">
+     <path class="arr" d="M486,126 L386,230" fill="none" stroke="#6ee7ff" stroke-width="3.5" marker-end="url(#ah)"/>
+     <text x="448" y="200" fill="#6ee7ff">تكاثف</text>
+    </g>
+    <!-- تسامي / ترسب -->
+    <g class="tarrow" data-t="sublimation" style="color:#ffd166">
+     <path class="arr" d="M128,58 Q280,-18 432,58" fill="none" stroke="#ffd166" stroke-width="3.5" marker-end="url(#ah)"/>
+     <text x="280" y="26" text-anchor="middle" fill="#ffd166">تسامي</text>
+    </g>
+    <g class="tarrow" data-t="deposition" style="color:#c3a6ff">
+     <path class="arr" d="M448,108 Q280,42 112,108" fill="none" stroke="#c3a6ff" stroke-width="3.5" marker-end="url(#ah)"/>
+     <text x="280" y="66" text-anchor="middle" fill="#c3a6ff">ترسب</text>
+    </g>
+   </svg>
+  </div>
+  <div class="card" id="transInfo">
+   <h3>👆 اختر تحولًا من المخطط</h3>
+   <p>كل سهم يمثل تحولًا يحدث نتيجة تغيّر درجة الحرارة. اضغط على السهم لعرض شرح مبسط مع أمثلة من الحياة اليومية.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ===== المختبر ===== -->
+<section class="section" id="lab">
+ <div class="sec-head">
+  <div class="kicker">رابعًا — التجربة الرئيسية</div>
+  <h2>🧪 المختبر الافتراضي</h2>
+  <p>اسحب الكأس الزجاجي إلى منطقة التسخين 🔥 أو التبريد ❄️، أو تحكم في درجة الحرارة بالمنزلق، وراقب ما يحدث!</p>
+ </div>
+ <div class="lab-shell">
+  <div class="lab-top">
+   <div class="title">⚗️ تجربة الماء — من الثلج إلى البخار</div>
+   <div class="stars-box">
+    <span class="star" data-star="melting" title="الانصهار">⭐</span>
+    <span class="star" data-star="freezing" title="التجمد">⭐</span>
+    <span class="star" data-star="boiling" title="الغليان/التبخر">⭐</span>
+    <span class="star" data-star="condensing" title="التكاثف">⭐</span>
+    <span class="points">🏅 <span id="pointsVal">0</span> نقطة</span>
+   </div>
+  </div>
+  <div class="lab-grid">
+   <div>
+    <div class="canvas-card"><canvas id="labCanvas" width="820" height="470"></canvas></div>
+    <div class="controls">
+     <div class="row">
+      <label for="tempSlider">🌡️ درجة الحرارة:</label>
+      <input type="range" id="tempSlider" min="-20" max="120" step="1" value="25">
+      <span id="tempTarget">25°</span>
+     </div>
+     <div class="ctl-btns">
+      <button class="zone-btn heat" id="btnHeat">🔥 منطقة التسخين (حتى 120°)</button>
+      <button class="zone-btn cool" id="btnCool">❄️ منطقة التبريد (حتى −20°)</button>
+      <button class="zone-btn" id="btnRoom">🏠 حرارة الغرفة (25°)</button>
+      <button class="reset-btn" id="btnReset">🔄 إعادة التجربة</button>
+     </div>
+     <div id="statusLine">اسحب الكأس بالفأرة أو بإصبعك، أو استخدم المنزلق لبدء التجربة.</div>
+     <div id="labMsg"></div>
+     <p class="lab-note">⚠️ ملاحظة علمية: درجات التحول المذكورة (الانصهار/التجمد عند 0° والغليان عند 100°) تخص <b>الماء النقي عند الضغط الجوي القياسي</b>. وتجدر الإدارة إلى أن التبخر يحدث من سطح السائل عند أي درجة حرارة، أما الغليان فيحدث عند درجة الغليان المحددة.</p>
+    </div>
+   </div>
+   <div class="side-col">
+    <div class="side-card">
+     <h4>🌡️ مقياس الحرارة الرقمي</h4>
+     <div class="thermo-tube"><div id="thermoFill"></div></div>
+     <div class="thermo-marks"><span>120°</span><span>40°</span><span>−20°</span></div>
+     <div id="tempReadout">25°م</div>
+     <div id="stateBadge" class="st-liquid">💧 سائل</div>
+    </div>
+    <div class="side-card">
+     <h4>🔬 نافذة الجزيئات (مجهر المختبر)</h4>
+     <canvas id="particleCanvas" width="220" height="170"></canvas>
+     <div class="p-state" id="pState">حركة الجزيئات تتبع حالة المادة مباشرة</div>
+    </div>
+   </div>
+  </div>
+  <div class="lab-guide">
+   <div class="guide-item"><b>🖱️</b>اسحب الكأس إلى منطقة التسخين أو التبريد، ثم اتركه و watch التحول يحدث تدريجيًا</div>
+   <div class="guide-item"><b>🎚️</b>المنزلق يحدد درجة الحرارة المطلوبة، ويتحرك مع الكأس تلقائيًا</div>
+   <div class="guide-item"><b>⭐</b>أكمل التحولات الأربعة (انصهار، تجمد، غليان، تكاثف) لجمع النجوم الأربع</div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== الاختبار ===== -->
+<section class="section" id="quiz">
+ <div class="sec-head">
+  <div class="kicker">خامسًا</div>
+  <h2>📝 اختبر معلوماتك</h2>
+  <p>9 أسئلة متنوعة تختبر ما تعلمته في المختبر</p>
+ </div>
+ <div class="card quiz-box" id="quizBox"></div>
+</section>
+</main>
+
+<!-- نافذة التنبؤ -->
+<div class="modal hidden" id="modal">
+ <div class="modal-box">
+  <h3 id="modalTitle">🤔 توقع قبل أن تجرب!</h3>
+  <p class="q" id="modalQ"></p>
+  <div id="modalOpts"></div>
+  <p id="modalNote">لا تقلق — لا توجد إجابة خاطئة في التوقع، فالتجربة ستكشف الحقيقة!</p>
+ </div>
+</div>
+
+<footer>
+ 🧪 رحلة المادة — مختبر افتراضي تفاعلي لتعلم حالات المادة وتحولاتها<br>
+ صُمم لطلاب المرحلة الإعدادية | جميع التجارب محاكاة تعليمية تعمل داخل المتصفح
+</footer>
+
+<script>
+/* ================= أدوات عامة ================= */
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* بطاقات الحالات */
+$$('.state-card').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
+
+/* ================= مخطط التحولات ================= */
+const TRANS={
+ melting:{icon:'🔥',name:'الانصهار (Melting)',dir:'صلبة ← سائلة',txt:'عند تسخين مادة صلبة، تكتسب الجزيئات طاقة حرارية تزيد اهتزازها حتى تتخلص من الترتيب المنتظم وتبدأ بالانزلاق فوق بعضها، فتتحول المادة إلى سائل. انصهار الماء النقي يحدث عند 0°م عند الضغط الجوي القياسي.'},
+ freezing:{icon:'🧊',name:'التجمد (Freezing)',dir:'سائلة ← صلبة',txt:'عند تبريد سائل، تتباطأ الجزيئات ويقل حركتها حتى تلتقط في مواضع ثابتة ومرتبة، فتتحول إلى صلب. تجمد الماء النقي يحدث عند 0°م، ولاحظ أن الثلج أقل كثافة من الماء فيطفو!'},
+ boiling:{icon:'♨️',name:'التبخر / الغليان (Boiling)',dir:'سائلة ← غازية',txt:'عند تسخين سائل تتحرك جزيئاته أسرع فتتغلب على قوى التجاذب بينها وتفلت إلى الهواء كغاز. الغليان يحدث في كامل السائل عند 100°م للماء النقي عند الضغط الجوي القياسي، أما التبخر فيحدث من السطح فقط وعند أي درجة حرارة.'},
+ condensing:{icon:'💧',name:'التكاثف (Condensation)',dir:'غازية ← سائلة',txt:'عند تبريد غاز تفقد جزيئاتها طاقتها الحركية وتقترب بعضها من بعض وتتجمع كقطرات سائلة. لهذا تتكون قطرات الماء على الزجاج البارد، وتتحول البخار إلى ماء عند برودته.'},
+ sublimation:{icon:'🌫️',name:'التسامي (Sublimation)',dir:'صلبة ← غازية',txt:'تحول المادة من الحالة الصلبة إلى الغازية مباشرة دون المرور بالحالة السائلة. مثال: مواعيد النفتالين تتبخر تدريجيًا، والثلج الجاف (ثاني أكسيد الكربون الصلب) يتحول مباشرة إلى غاز.'},
+ deposition:{icon:'❄️',name:'الترسب (Deposition)',dir:'غازية ← صلبة',txt:'عكس التسامي: يتحول الغاز إلى صلب مباشرة دون المرور بالحالة السائلة. مثال جميل: تكوّن بلورات الصقيع وتشكيلات الثلج على الزجاج في الصباح البارد جدًا.'}
+};
+$$('.tarrow').forEach(a=>a.addEventListener('click',()=>{
+  $$('.tarrow').forEach(x=>x.classList.remove('active'));
+  a.classList.add('active');
+  const t=TRANS[a.dataset.t];
+  $('#transInfo').innerHTML=`<h3>${t.icon} ${t.name}</h3><p>${t.txt}</p><span class="dir">الاتجاه: ${t.dir}</span>`;
+}));
+
+/* ================= النافذة المنبثقة (التنبؤ) ================= */
+const PRED={
+ boiling:{q:'لنضع كأس الماء فوق مصدر الحرارة وسنرفع درجة الحرارة إلى 100°م... ماذا تتوقع أن يحدث للماء؟',opts:['سيتحول الماء إلى بخار (حالة غازية)','سيتحول الماء إلى ثلج','لن يتغير شكل الماء إطلاقًا'],c:0},
+ freezing:{q:'سنضع الكأس في منطقة التبريد حتى تنخفض درجة الحرارة إلى ما دون الصفر... ماذا سيحدث للماء؟',opts:['سيتجمد الماء ويصبح ثلجًا صلبًا','سيتحول الماء إلى بخار أسرع','سغلي الماء رغم البرودة'],c:0},
+ melting:{q:'لدينا مكعب ثلج وسنرفع درجة الحرارة فوق الصفر... ماذا سيحدث للثلج؟',opts:['سيذوب ويتحول إلى ماء سائل','سيتحول مباشرة إلى بخار','سيتجمد أكثر ويزداد صلابة'],c:0},
+ condensing:{q:'لدينا بخار ماء وسنبرده... ماذا تتوقع أن يحدث للبخار؟',opts:['ستتجمع جزيئاته كقطرات ماء سائل (تكاثف)','سيتحول إلى ثلج فورًا','سيبقى بخارًا مهما برد'],c:0}
+};
+const asked={};
+function showPrediction(key){
+  if(asked[key]||!PRED[key])return; asked[key]=true;
+  const p=PRED[key];
+  $('#modalQ').textContent=p.q;
+  const box=$('#modalOpts'); box.innerHTML='';
+  p.opts.forEach((o,i)=>{const b=document.createElement('button');b.textContent=(i===0?'أ. ':i===1?'ب. ':'ج. ')+o;
+   b.onclick=()=>{b.style.borderColor='#3ec8f5';b.style.background='rgba(62,200,245,.15)';
+    $('#modalNote').textContent=(i===p.c?'رائع، توقعك منطقي جدًا! ':'ممتع! دعنا نكتشف معًا في التجربة ')+'— شاهد ما سيحدث فعلًا الآن. 🔭';
+    setTimeout(()=>$('#modal').classList.add('hidden'),1200);};
+   box.appendChild(b);});
+  $('#modal').classList.remove('hidden');
+}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.add('hidden')});
+
+/* ================= النموذج الفيزيائي ================= */
+const LAB={T:25,target:25,phase:'water',trans:null,zone:'room',cupX:410,drag:false,
+  stars:{melting:0,freezing:0,boiling:0,condensing:0},points:0,busy:false};
+const SPEED={melting:0.26,freezing:0.24,boiling:0.21,condensing:0.24};
+const STARNAMES={melting:'⭐ الانصهار',freezing:'⭐ التجمد',boiling:'⭐ الغليان/التبخر',condensing:'⭐ التكاثف'};
+function awardStar(k){if(LAB.stars[k])return;LAB.stars[k]=1;LAB.points+=25;
+  const s=document.querySelector(`.star[data-star="${k}"]`);if(s)s.classList.add('lit');
+  $('#pointsVal').textContent=LAB.points;
+  showLabMsg(`good`,`🎉 ${STARNAMES[k]} — نجمة جديدة! <br>${MSGDONE[k]}<br><b style="color:#ffd166">+25 نقطة</b>`);}
+function showLabMsg(type,html){const m=$('#labMsg');m.className=type+' show';m.innerHTML=html;}
+function hideLabMsg(){$('#labMsg').className='';}
+function setTarget(t,src){LAB.target=clamp(Math.round(t),-20,120);
+  if(src!=='slider'){$('#tempSlider').value=LAB.target;}
+  $('#tempTarget').textContent=LAB.target+'°';
+  hideLabMsg();
+  /* التنبؤ قبل التجربة */
+  if(LAB.phase==='water'&&LAB.target>60)showPrediction('boiling');
+  else if(LAB.phase==='water'&&LAB.target<0)showPrediction('freezing');
+  else if(LAB.phase==='ice'&&LAB.target>0)showPrediction('melting');
+  else if(LAB.phase==='steam'&&LAB.target<100)showPrediction('condensing');
+}
+$('#tempSlider').addEventListener('input',e=>{LAB.zone='slider';setTarget(+e.target.value,'slider');});
+$('#btnHeat').onclick=()=>{LAB.zone='heat';setTarget(120);flash('🔥 تم وضع الكأس فوق مصدر الحرارة، ترتفع درجة الحرارة...');};
+$('#btnCool').onclick=()=>{LAB.zone='cool';setTarget(-20);flash('❄️ تم نقل الكأس إلى وحدة التبريد، تنخفض درجة الحرارة...');};
+$('#btnRoom').onclick=()=>{LAB.zone='room';setTarget(25);flash('🏠 عادت الحرارة إلى حرارة الغرفة (25°م).');};
+function flash(t){const s=$('#statusLine');s.textContent=t;s.style.color='#ffd166';setTimeout(()=>s.style.color='',2500);}
+$('#btnReset').onclick=()=>{LAB.T=25;LAB.target=25;LAB.phase='water';LAB.trans=null;LAB.zone='room';LAB.cupX=410;
+  $('#tempSlider').value=25;$('#tempTarget').textContent='25°';hideLabMsg();
+  $('#statusLine').textContent='تمت إعادة التجربة! جرّب تحولًا جديدًا 🔄';
+  $('#statusLine').style.color='';};
+
+/* ================= السحب والإفلات ================= */
+const cv=$('#labCanvas'),ctx=cv.getContext('2d');
+let dragOff=0;
+function cupRect(){return{x:LAB.cupX-80,y:190,w:160,h:210};}
+function ptr(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height};}
+cv.addEventListener('pointerdown',e=>{const p=ptr(e),c=cupRect();
+  if(p.x>c.x-20&&p.x<c.x+c.w+20&&p.y>c.y-10&&p.y<c.y+c.h+20){LAB.drag=true;dragOff=p.x-LAB.cupX;cv.classList.add('dragging');cv.setPointerCapture(e.pointerId);}});
+cv.addEventListener('pointermove',e=>{if(!LAB.drag)return;LAB.cupX=clamp(ptr(e).x-dragOff,105,715);});
+function endDrag(){if(!LAB.drag)return;LAB.drag=false;cv.classList.remove('dragging');
+  if(LAB.cupX>540){LAB.zone='heat';setTarget(120);flash('🔥 الكأس الآن فوق الموقد! راقب درجة الحرارة...');}
+  else if(LAB.cupX<280){LAB.zone='cool';setTarget(-20);flash('❄️ الكأس في منطقة التبريد! راقب ما سيحدث...');}
+  else {LAB.zone='room';setTarget(25);flash('🏠 الكأس في المنطقة المتعادلة (حرارة الغرفة).');}}
+cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+
+/* ================= حلقة الفيزياء ================= */
+const MSGDONE={
+ melting:'أحسنت! 🎉 لقد تحول الثلج من الحالة الصلبة إلى الحالة السائلة من خلال عملية <b>الانصهار</b> عند 0°م. لاحظ كيف بدأت الجزيئات بالانزلاق بدل الاهتزاز في أماكنها!',
+ freezing:'رائع! 🎉 تحول الماء من الحالة السائلة إلى الحالة الصلبة من خلال عملية <b>التجمد</b> عند 0°م. الجزيئات الآن مرتبة وتهتز في أماكنها فقط!',
+ boiling:'أحسنت! 🎉 لقد تحول الماء من الحالة السائلة إلى الحالة الغازية من خلال عملية <b>التبخر / الغليان</b> عند 100°م. لاحظ كيف أصبحت الجزيئات متباعدة وسريعة!',
+ condensing:'ممتاز! 🎉 لاحظت القطرات الصغيرة التي تجمعت؟ هذا هو <b>التكاثف</b>: تحول البخار (غاز) إلى ماء سائل عند برودته. قطرات الماء على زجاج كوب المشروب البارد تحدث للسبب نفسه!'
+};
+function physics(dt){
+  if(LAB.trans){
+    const k=LAB.trans;
+    LAB.transProgress+=dt*SPEED[k];
+    if(LAB.transProgress>=1){
+      LAB.trans=null;
+      if(k==='melting')LAB.phase='water';
+      if(k==='freezing')LAB.phase='ice';
+      if(k==='boiling')LAB.phase='steam';
+      if(k==='condensing')LAB.phase='water';
+      awardStar(k);
+    }
+    return;
+  }
+  const dist=LAB.target-LAB.T;
+  if(Math.abs(dist)<0.15){LAB.T=LAB.target;}
+  else{const rate=clamp(18+Math.abs(dist)*0.12,18,46);LAB.T+=clamp(dist,-rate*dt,rate*dt);}
+  /* نقاط التحول — تعتمد على درجة الحرارة المستهدفة والحالية */
+  if(LAB.phase==='ice'&&LAB.target>0&&LAB.T>=0){LAB.trans='melting';LAB.transProgress=0;LAB.T=0;status('🔥 بدأ الثلج في الانصهار تدريجيًا...');}
+  else if(LAB.phase==='water'&&LAB.target<0&&LAB.T<=0){LAB.trans='freezing';LAB.transProgress=0;LAB.T=0;status('🧊 بدأ الماء في التجمد تدريجيًا...');}
+  else if(LAB.phase==='water'&&LAB.target>=100&&LAB.T>=100){LAB.trans='boiling';LAB.transProgress=0;LAB.T=100;status('♨️ الماء يغلي! البخار يتصاعد...');}
+  else if(LAB.phase==='steam'&&LAB.target<100&&LAB.T<=100){LAB.trans='condensing';LAB.transProgress=0;LAB.T=100;status('💧 البخار يبرد وقطرات الماء تبدأ بالتجمع...');}
+}
+function status(t){const s=$('#statusLine');s.textContent=t;s.style.color='';}
+
+/* ================= تحديث الواجهة ================= */
+function updateUI(){
+  const T=LAB.T;
+  const tr=$('#tempReadout');tr.textContent=Math.round(T)+'°م';
+  tr.className=T>=60?'hot':(T<=5?'cold':'');
+  $('#thermoFill').style.height=((T+20)/140*100)+'%';
+  const b=$('#stateBadge');
+  if(LAB.trans){b.className='st-trans';
+    const n={melting:'🔥 انصهار جارٍ...',freezing:'🧊 تجمد جارٍ...',boiling:'♨️ غليان / تبخر جارٍ...',condensing:'💧 تكاثف جارٍ...'}[LAB.trans];
+    b.textContent=n;
+  } else {
+    if(LAB.phase==='ice'){b.className='st-solid';b.textContent='🧊 صلبة (ثلج)';}
+    else if(LAB.phase==='water'){b.className='st-liquid';b.textContent='💧 سائلة (ماء)';}
+    else{b.className='st-gas';b.textContent='☁️ غازية (بخار)';}
+  }
+  const pn={ice:'🧊 جزيئات مرتبة تهتز في أماكنها',water:'💧 جزيئات متقاربة تنزلق فوق بعضها',steam:'☁️ جزيئات متباعدة سريعة الحركة'}[LAB.phase];
+  $('#pState').textContent=pn;
+}
+
+/* ================= رسم المختبر ================= */
+const W=820,H=470;
+let bubbles=[],steamP=[],snowP=[],tGlobal=0;
+function drawLab(){
+  tGlobal+=0.016;
+  ctx.clearRect(0,0,W,H);
+  /* خلفية المختبر */
+  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0d2c55');bg.addColorStop(1,'#081c39');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  /* شبكة خفيفة */
+  ctx.strokeStyle='rgba(120,200,255,.05)';ctx.lineWidth=1;
+  for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  /* المنطقة الباردة */
+  const cg=ctx.createLinearGradient(0,0,180,0);cg.addColorStop(0,'rgba(140,220,255,.22)');cg.addColorStop(1,'rgba(140,220,255,0)');
+  ctx.fillStyle=cg;ctx.fillRect(0,0,200,H);
+  ctx.fillStyle='rgba(191,234,255,.9)';ctx.font='700 17px Tajawal';ctx.textAlign='center';
+  ctx.fillText('❄️ منطقة التبريد',100,40);
+  /* المنطقة الساخنة */
+  const hg=ctx.createLinearGradient(W,0,W-200,0);hg.addColorStop(0,'rgba(255,138,60,.25)');hg.addColorStop(1,'rgba(255,138,60,0)');
+  ctx.fillStyle=hg;ctx.fillRect(W-200,0,200,H);
+  ctx.fillStyle='rgba(255,190,140,.95)';ctx.fillText('🔥 منطقة التسخين',W-100,40);
+  ctx.fillStyle='rgba(156,195,232,.9)';ctx.fillText('🏠 منطقة متعادلة',W/2,40);
+  /* منصة */
+  ctx.fillStyle='#12315e';ctx.fillRect(0,400,W,H-400);
+  ctx.fillStyle='rgba(120,200,255,.12)';ctx.fillRect(0,400,W,4);
+  /* وحدة التبريد (صندوق ثلج) */
+  ctx.fillStyle='#0e3a63';roundRect(30,340,150,60,10);ctx.fill();
+  for(let i=0;i<5;i++){drawIceCube(45+i*28,352,20,'#bfeaff');}
+  /* الموقد */
+  ctx.fillStyle='#3a2418';roundRect(640,368,150,32,8);ctx.fill();
+  ctx.fillStyle='#222';roundRect(700,352,30,20,4);ctx.fill();
+  const heatOn=LAB.zone==='heat'||(LAB.zone==='slider'&&LAB.target>LAB.T&&LAB.target>50);
+  if(heatOn){
+    for(let i=0;i<3;i++){const fx=715+(i-1)*22,fh=28+Math.sin(tGlobal*9+i*2)*7;
+      const fg=ctx.createLinearGradient(0,352,0,352-fh);fg.addColorStop(0,'#ff5a3c');fg.addColorStop(.6,'#ff9a4d');fg.addColorStop(1,'rgba(255,220,120,0)');
+      ctx.fillStyle=fg;ctx.beginPath();ctx.ellipse(fx,352-fh/2,7,fh/2,0,0,7);ctx.fill();}
+  }
+  /* المؤثرات: ثلج متساقط في المنطقة الباردة */
+  if(LAB.T<8||LAB.zone==='cool'){
+    if(Math.random()<0.25)snowP.push({x:30+Math.random()*160,y:-8,r:1.5+Math.random()*2.5,v:0.5+Math.random()*1.2,ph:Math.random()*6});
+  }
+  snowP=snowP.filter(p=>{p.y+=p.v;p.x+=Math.sin(p.y*0.05+p.ph)*0.6;ctx.globalAlpha=0.8;ctx.fillStyle='#dff3ff';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();ctx.globalAlpha=1;return p.y<430&&p.x>-10;});
+  /* الكأس */
+  drawCup();
+  /* البخار */
+  steamP=steamP.filter(p=>{p.y-=p.v;p.x+=p.dx;p.a-=0.006;
+    ctx.globalAlpha=Math.max(0,p.a);ctx.fillStyle='#d7eefc';
+    ctx.beginPath();ctx.arc(p.x+Math.sin(p.y*0.04)*6,p.y,p.r,0,7);ctx.fill();ctx.globalAlpha=1;
+    return p.a>0;});
+  /* قطرات التكاثف */
+  if(LAB.trans==='condensing'){drawCondensation();}
+  /* التوقيع السفلي */
+  ctx.fillStyle='rgba(156,195,232,.7)';ctx.font='600 13px Tajawal';
+  ctx.fillText('اسحب الكأس 🖱️',W/2,455);
+}
+function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function drawIceCube(x,y,s,col){ctx.fillStyle=col;roundRect(x,y,s,s,4);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.6)';ctx.strokeRect(x+3,y+3,s-6,s-6);}
+function drawCup(){
+  const cx=LAB.cupX,topW=150,botW=116,hh=175,cy=210;
+  const L=cx-topW/2,R=cx+topW/2,Bl=cx-botW/2,Br=cx+botW/2,By=cy+hh;
+  /* ظل تحت الكأس */
+  ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(cx,By+6,botW/2+8,7,0,0,7);ctx.fill();
+  /* الماء / الثلج داخل الكأس */
+  const innerTop=cy+8;
+  ctx.save();ctx.beginPath();ctx.moveTo(L+6,cy);ctx.lineTo(Bl+4,By-4);ctx.lineTo(Br-4,By-4);ctx.lineTo(R-6,cy);ctx.closePath();ctx.clip();
+  if(LAB.phase==='ice'&&!LAB.trans){
+    /* مكعب ثلج واضح */
+    const s=95,iy=By-s-4;
+    ctx.fillStyle='#e8f7ff';roundRect(cx-s/2,iy,s,s,10);ctx.fill();
+    ctx.fillStyle='rgba(160,220,255,.5)';
+    ctx.beginPath();ctx.moveTo(cx-s/2,iy+s*0.3);ctx.lineTo(cx-s/2+s*0.4,iy);ctx.lineTo(cx-s/2+s*0.5,iy+s*0.35);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='rgba(120,190,255,.6)';ctx.lineWidth=1.5;
+    for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(cx-s/2+12+i*28,iy+8);ctx.lineTo(cx-s/2+30+i*28,iy+s-10);ctx.stroke();}
+    ctx.fillStyle='#9fdcff';ctx.fillRect(Bl+4,By-8,botW-8,8);/* قاع ماء بسيط */
+  } else if(LAB.trans==='melting'||LAB.trans==='freezing'){
+    /* مزيج ثلج/ماء أثناء التحول */
+    const p=LAB.transProgress;
+    const lvl=LAB.trans==='melting'?40+p*45:85-p*40;
+    const wy=By-lvl;
+    const wg=ctx.createLinearGradient(0,wy,0,By);wg.addColorStop(0,'#4db4f0');wg.addColorStop(1,'#1f6fd0');
+    ctx.fillStyle=wg;ctx.fillRect(Bl,wy,botW,By-wy);
+    if(LAB.trans==='melting'&&p<0.85){const s=88-p*55,iy=By-s-2;ctx.fillStyle='rgba(232,247,255,.95)';roundRect(cx-s/2,iy,s,s,9);ctx.fill();}
+    if(LAB.trans==='freezing'&&p>0.15){const s=(p-0.15)/0.85*88+8,iy=By-s;ctx.fillStyle='rgba(232,247,255,.92)';roundRect(cx-s/2,iy,s,s,8);ctx.fill();
+      ctx.strokeStyle='rgba(120,190,255,.5)';ctx.lineWidth=1;for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(cx-s/2+i*s/4,iy);ctx.lineTo(cx-s/2+i*s/4,iy+s);ctx.stroke();}}
+    if(LAB.trans==='melting'){/* فقاعات صغيرة */for(let i=0;i<4;i++){const bx=cx-30+i*20,by=By-8-((tGlobal*30+i*22)%Math.max(10,lvl-10));ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.arc(bx,by,3,0,7);ctx.fill();}}
+  } else if(LAB.phase==='water'){
+    let lvl=88;
+    if(LAB.T>85)lvl=88-(LAB.T-85)/15*20;
+    const wy=By-lvl;
+    const wg=ctx.createLinearGradient(0,wy,0,By);wg.addColorStop(0,'#4db4f0');wg.addColorStop(1,'#1f6fd0');
+    ctx.fillStyle=wg;ctx.fillRect(Bl,wy,botW,By-wy);
+    /* سطح متموج */
+    ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=2;ctx.beginPath();
+    for(let x=Bl;x<=Br;x+=6){const yy=wy+Math.sin(tGlobal*3+x*0.08)*2.2;x===Bl?ctx.moveTo(x,yy):ctx.lineTo(x,yy);}ctx.stroke();
+    /* فقاعات قرب الغليان */
+    if(LAB.T>90&&Math.random()<0.35)bubbles.push({x:cx-40+Math.random()*80,y:By-6,r:2+Math.random()*4,v:1+Math.random()*1.6});
+    bubbles=bubbles.filter(b=>{b.y-=b.v;ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.35)';ctx.stroke();return b.y>wy+6;});
+    if(LAB.T>=100&&Math.random()<0.5)spawnSteam(cx-40+Math.random()*80,cy+30);
+  } else {
+    /* بخار: ماء قليل جدا + جزيئات متطايرة */
+    const lvl=LAB.trans==='condensing'?8+LAB.transProgress*70:8;
+    const wy=By-lvl;const wg=ctx.createLinearGradient(0,wy,0,By);wg.addColorStop(0,'#4db4f0');wg.addColorStop(1,'#1f6fd0');
+    ctx.fillStyle=wg;ctx.fillRect(Bl,wy,botW,By-wy);
+    if(LAB.trans==='condensing'&&Math.random()<0.5)spawnSteam(cx-40+Math.random()*80,cy+20);
+    if(LAB.phase==='steam'&&!LAB.trans&&Math.random()<0.6)spawnSteam(cx-45+Math.random()*90,cy+25);
+  }
+  ctx.restore();
+  /* زجاج الكأس */
+  ctx.beginPath();ctx.moveTo(L,cy);ctx.lineTo(Bl,By);ctx.lineTo(Br,By);ctx.lineTo(R,cy);ctx.closePath();
+  const glass=ctx.createLinearGradient(L,0,R,0);glass.addColorStop(0,'rgba(180,230,255,.28)');glass.addColorStop(.5,'rgba(255,255,255,.06)');glass.addColorStop(1,'rgba(180,230,255,.28)');
+  ctx.fillStyle=glass;ctx.fill();ctx.strokeStyle='rgba(190,235,255,.75)';ctx.lineWidth=2.5;ctx.stroke();
+  /* لمعة زجاج */
+  ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(L+14,cy+14);ctx.lineTo(Bl+18,By-18);ctx.stroke();
+  /* حافة اليد: مقبض سحب */
+  if(!LAB.drag&&Math.floor(tGlobal*2)%2===0){ctx.fillStyle='rgba(255,209,102,.9)';ctx.font='700 15px Tajawal';ctx.textAlign='center';ctx.fillText('✋ اسحبني',cx,cy-16);}
+  /* تلون بالحرارة/البرودة */
+  if(LAB.T>=100){ctx.fillStyle='rgba(255,150,60,.08)';ctx.fillRect(L-10,cy-40,topW+20,hh+60);}
+  if(LAB.T<=2){ctx.fillStyle='rgba(150,220,255,.10)';ctx.fillRect(L-10,cy-40,topW+20,hh+60);}
+}
+function spawnSteam(x,y){if(steamP.length>70)return;steamP.push({x,y,r:3+Math.random()*5,v:0.7+Math.random()*1.2,dx:(Math.random()-0.5)*0.8,a:0.5+Math.random()*0.3});}
+function drawCondensation(){
+  /* غطاء بارد فوق الكأس تجمع عليه القطرات */
+  const cx=LAB.cupX,y=cy_top();
+  ctx.fillStyle='rgba(160,215,255,.5)';roundRect(cx-95,y-14,190,14,7);ctx.fill();
+  ctx.strokeStyle='rgba(200,240,255,.9)';ctx.lineWidth=2;roundRect(cx-95,y-14,190,14,7);ctx.stroke();
+  ctx.fillStyle='rgba(156,195,232,.95)';ctx.font='700 13px Tajawal';ctx.textAlign='center';ctx.fillText('غطاء بارد ❄️',cx,y-22);
+  const p=LAB.transProgress,n=Math.floor(p*14);
+  for(let i=0;i<n;i++){const dx=cx-80+i*12,dy=y+4+Math.sin(i*3)*3;
+    ctx.fillStyle='rgba(140,215,255,.95)';ctx.beginPath();ctx.arc(dx,dy,3.2,0,7);ctx.fill();
+    if(p>0.55&&i%3===0){const dropY=y+8+((tGlobal*90+i*40)%160);if(dropY<By_cup()-10){ctx.fillStyle='rgba(120,205,255,.9)';ctx.beginPath();ctx.arc(dx,dropY,3,0,7);ctx.fill();}}}
+}
+function cy_top(){return 196;}function By_cup(){return 385;}
+
+/* ================= محاكاة الجزيئات ================= */
+const pc=$('#particleCanvas'),pctx=pc.getContext('2d');
+const PW=220,PH=170;
+const parts=[];for(let i=0;i<26;i++)parts.push({x:0,y:0,vx:0,vy:0,ox:0,oy:0,init:false});
+function updateParticles(dt){
+  pctx.clearRect(0,0,PW,PH);
+  const phase=(()=>{
+    if(!LAB.trans)return LAB.phase;
+    const p=LAB.transProgress;
+    if(LAB.trans==='melting')return p<0.5?'ice':'water';
+    if(LAB.trans==='freezing')return p<0.5?'water':'ice';
+    if(LAB.trans==='boiling')return p<0.5?'water':'gas';
+    if(LAB.trans==='condensing')return p<0.5?'gas':'water';
+    return LAB.phase;
+  })();
+  for(let i=0;i<parts.length;i++){const p=parts[i];
+    if(!p.init){
+      if(phase==='ice'){p.ox=30+(i%6)*32+ (Math.floor(i/6)%2)*14;p.oy=22+Math.floor(i/6)*28;}
+      else{p.ox=25+Math.random()*(PW-50);p.oy=phase==='water'?95+Math.random()*(PH-115):15+Math.random()*(PH-30);}
+      p.x=p.ox;p.y=p.oy;p.init=true;
+    }
+    if(phase==='ice'){const g=30+(i%6)*32+(Math.floor(i/6)%2)*14,o=22+Math.floor(i/6)*28;
+      p.vx*=0.85;p.vy*=0.85;
+      p.x+=(g-p.x)*0.08;p.y+=(o-p.y)*0.08;
+      p.x+=Math.sin(tGlobal*9+i*2)*0.9;p.y+=Math.cos(tGlobal*7+i)*0.9;
+    } else if(phase==='water'){
+      p.vx+=(Math.random()-0.5)*0.5;p.vy+=(Math.random()-0.5)*0.4+0.02;
+      p.vx*=0.96;p.vy*=0.96;
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<22){p.x=22;p.vx=Math.abs(p.vx)*0.7;}if(p.x>PW-22){p.x=PW-22;p.vx=-Math.abs(p.vx)*0.7;}
+      if(p.y<95){p.y=95;p.vy=Math.abs(p.vy)*0.5;}if(p.y>PH-14){p.y=PH-14;p.vy=-Math.abs(p.vy)*0.5;}
+    } else {
+      p.vx+=(Math.random()-0.5)*1.3;p.vy+=(Math.random()-0.5)*1.3;
+      const vm=Math.hypot(p.vx,p.vy);if(vm>3.4){p.vx*=3.4/vm;p.vy*=3.4/vm;}
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<12){p.x=12;p.vx=Math.abs(p.vx);}if(p.x>PW-12){p.x=PW-12;p.vx=-Math.abs(p.vx);}
+      if(p.y<12){p.y=12;p.vy=Math.abs(p.vy);}if(p.y>PH-12){p.y=PH-12;p.vy=-Math.abs(p.vy);}
+    }
+    /* رسم الجزيء */
+    const col=phase==='ice'?'#aee2ff':phase==='water'?'#3ec8f5':'#ffd166';
+    pctx.fillStyle=col;pctx.beginPath();pctx.arc(p.x,p.y,phase==='gas'?4:5,0,7);pctx.fill();
+    pctx.strokeStyle='rgba(255,255,255,.5)';pctx.lineWidth=1;pctx.stroke();
+  }
+  /* إطار وعاء */
+  pctx.strokeStyle='rgba(120,200,255,.35)';pctx.lineWidth=2;pctx.strokeRect(2,2,PW-4,PH-4);
+  if(phase!=='gas'){pctx.strokeStyle='rgba(120,200,255,.2)';pctx.beginPath();pctx.moveTo(4,92);pctx.lineTo(PW-4,92);pctx.stroke();}
+}
+function resetParticles(){parts.forEach(p=>p.init=false);}
+
+/* الحلقة الرئيسية */
+let lastT=performance.now();
+function loop(now){
+  const dt=Math.min((now-lastT)/1000,0.05);lastT=now;
+  physics(dt);updateUI();drawLab();updateParticles(dt);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ================= الاختبار ================= */
+const QUIZ=[
+{type:'mcq',q:'المادة هي:',opts:['كل ما له كتلة ويشغل حيزًا من الفراغ','كل ما نراه فقط','السوائل والغازات فقط','ما يمكن وضعه على الميزان فقط'],c:0,exp:'المادة كل ما له كتلة ويشغل حيزًا من الفراغ — حتى الهواء الذي لا نراه مادة!'},
+{type:'tf',q:'الجزيئات في الحالة الصلبة تتحرك بحرية في جميع الاتجاهات.',opts:['صح','خطأ'],c:1,exp:'خطأ! جزيئات المادة الصلبة مرتبة ومتقاربة وتتهادى (تهتز) في أماكنها فقط، لذا يحتفظ الصلب بشكله.'},
+{type:'mcq',q:'عند أي درجة حرارة يغلي الماء النقي عند الضغط الجوي القياسي؟',opts:['50°م','90°م','100°م','120°م'],c:2,exp:'الماء النقي يغلي عند 100°م عند الضغط الجوي القياسي، وهذه النقطة تسمى درجة الغليان.'},
+{type:'observe',q:'👀 مشاهدة التجربة: وضعنا كأس ماء فوق موقد ورفعنا الحرارة حتى 100°م، فظهرت فقاعات وبخار متصاعد. ماذا حدث؟',opts:['تجمّد الماء','غلى الماء وتحول إلى بخار (غاز)','بقي الماء كما هو','تحول الماء إلى صلب'],c:1,exp:'الفقاعات والبخار دليلان على الغليان: تحول الماء من الحالة السائلة إلى الغازية عند 100°م.'},
+{type:'tf',q:'التبخر يحدث من سطح السائل عند أي درجة حرارة، أما الغليان فيحدث عند درجة حرارة محددة.',opts:['صح','خطأ'],c:0,exp:'صح! التبخر ظاهرة سطحية تحدث عند أي حرارة، أما الغليان فيحدث في كامل السائل عند درجة الغليان.'},
+{type:'mcq',q:'ما اسم تحول الغاز إلى سائل؟',opts:['الانصهار','التسامي','التجمد','التكاثف'],c:3,exp:'التكاثف هو تحول الغاز إلى سائل عند تبريده، مثل قطرات الماء على زجاج كوب مشروب بارد.'},
+{type:'mcq',q:'أوضاع النفتالين تتناقص تدريجيًا دون أن نلاحظ تحولها إلى سائل. ما اسم هذا التحول؟',opts:['الترسب','التسامي','التكاثف','الانصهار'],c:1,exp:'التسامي هو تحول المادة من الصلبة إلى الغازية مباشرة دون المرور بالحالة السائلة.'},
+{type:'tf',q:'عندما يتجمد الماء تزداد سرعة حركة جزيئاته.',opts:['صح','خطأ'],c:1,exp:'خطأ! التبريد يبطئ حركة الجزيئات، وعند التجمد تلتقط في مواضع ثابتة تهتز فيها فقط.'},
+{type:'observe',q:'👀 مشاهدة التجربة: وضعنا كأس ماء في وحدة تبريد، فبدأت تظهر بلورات ثلجية في الماء حتى تحول الكأس كله إلى ثلج. ما الحالة الناتجة واسم العملية؟',opts:['غازية — التبخر','سائلة — الانصهار','صلبة — التجمد','صلبة — التكاثف'],c:2,exp:'تحول الماء السائل إلى ثلج صلب يسمى التجمد ويحدث عند 0°م للماء النقي عند الضغط الجوي القياسي.'}
+];
+let qi=0,score=0,answers=[];
+function renderQuizStart(){
+  $('#quizBox').innerHTML=`<div class="quiz-start"><h3>🎓 هل أنت مستعد؟</h3><p>9 أسئلة متنوعة: اختيار من متعدد، صح وخطأ، وأسئلة مبنية على مشاهدتك للتجربة.<br>جرّب التجارب أولًا لتسهّل عليك الإجابات!</p><button class="btn primary" id="qStart">🚀 ابدأ الاختبار</button></div>`;
+  $('#qStart').onclick=()=>{qi=0;score=0;answers=[];renderQ();};
+}
+function renderQ(){
+  const q=QUIZ[qi];
+  $('#quizBox').innerHTML=`
+   <div class="q-progress"><div style="width:${qi/QUIZ.length*100}%"></div></div>
+   <div class="q-num">السؤال ${qi+1} من ${QUIZ.length} · ${q.type==='tf'?'صح وخطأ':q.type==='observe'?'من مشاهدة التجربة':'اختيار من متعدد'}</div>
+   <div class="q-text">${q.q}</div>
+   <div class="q-opts">${q.opts.map((o,i)=>`<button class="q-opt" data-i="${i}">${q.type==='tf'?(i===0?'✔ ':'✘ ')+o:['أ','ب','ج','د'][i]+'. '+o}</button>`).join('')}</div>
+   <div class="q-exp" id="qExp"><b>💡 التفسير:</b> ${q.exp}</div>
+   <div class="q-foot"><span></span><button class="btn primary" id="qNext" style="visibility:hidden">${qi<QUIZ.length-1?'التالي ←':'عرض النتيجة 🏁'}</button></div>`;
+  $$('.q-opt').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;answers.push(i);
+    $$('.q-opt').forEach((x,xi)=>{x.disabled=true;if(xi===q.c)x.classList.add('correct');});
+    if(i===q.c){score++;}else b.classList.add('wrong');
+    $('#qExp').classList.add('show');$('#qNext').style.visibility='visible';
+  });
+  $('#qNext').onclick=()=>{qi++;qi<QUIZ.length?renderQ():renderResult();};
+}
+function renderResult(){
+  const pct=Math.round(score/QUIZ.length*100);
+  const msg=pct>=90?'ممتاز! أنت عالم مواد حقيقي! 🏆':pct>=70?'جيد جدًا! افهم العلم بعمق 👏':pct>=50?'جيد! راجع الأقسام وحاول مرة أخرى 💪':'لا بأس! عد إلى المختبر وجرب التجارب مرة أخرى 🧪';
+  $('#quizBox').innerHTML=`<div class="result-card"><div class="big">${pct>=90?'🏆':pct>=70?'🌟':pct>=50?'👍':'💪'}</div><h3>${msg}</h3>
+   <div class="score">نتيجتك: ${score} من ${QUIZ.length} (${pct}%)</div>
+   <div class="review">${QUIZ.map((q,i)=>`<div class="rev-item"><b>س${i+1}:</b> ${q.q}<br>${answers[i]===q.c?'<span class="ok">✔ إجابة صحيحة</span>':'<span class="no">✘ إجابتك: '+(answers[i]!==undefined?q.opts[answers[i]]:'—')+'</span> — <b>الصحيح:</b> '+q.opts[q.c]}<br><small>💡 ${q.exp}</small></div>`).join('')}</div>
+   <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn primary" id="qRetry">🔄 إعادة الاختبار</button><a class="btn ghost" href="#lab">↩ العودة للمختبر</a></div></div>`;
+  $('#qRetry').onclick=renderQuizStart;
+  $('#quizBox').scrollIntoView({behavior:'smooth',block:'start'});
+}
+renderQuizStart();
+
+/* تهيئة أولية */
+setTarget(25);updateUI();
+/*__JS__*/
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
